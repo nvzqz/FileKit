@@ -262,6 +262,14 @@ class FileKitTests: XCTestCase {
         XCTAssertEqual(a + b, "~/Desktop/Files")
     }
 
+    func testAddingPathsCollapsesDoubleSeparator() {
+        // When the left path ends with a separator and the right path begins
+        // with one, the duplicate separator must be collapsed into a single one.
+        XCTAssertEqual((Path("/foo/") + Path("/bar")).rawValue, "/foo/bar")
+        XCTAssertEqual((Path("foo/") + Path("/bar")).rawValue, "foo/bar")
+        XCTAssertEqual((Path("/") + Path("/bar")).rawValue, "/bar")
+    }
+
     func testPathPlusEquals() {
         var a: Path = "~/Desktop"
         a += "Files"
